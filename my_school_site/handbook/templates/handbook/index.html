@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{% static 'handbook/student.png' %}">
+    <title>Справочник ОГЭ | Данилов Валерий</title>
+    <style>
+        /* Сброс настроек */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #ffffff; 
+        }
+
+        /* Шапка на весь экран */
+        .hero-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            width: 100%;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            display: inline-block;
+            margin-top: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* КОНТЕЙНЕР НА ВСЮ ШИРИНУ */
+        .container {
+            width: 100%;
+            max-width: 1600px; /* Почти на весь экран, но с запасом для красоты */
+            margin: 50px auto;
+            padding: 0 40px; /* Отступы от краев монитора */
+        }
+
+        .subject-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px; /* Промежуток между карточками */
+        }
+
+        .subject-item {
+            /* Магия: 50% ширины минус половина зазора */
+            flex: 1 1 calc(50% - 20px); 
+            min-width: 400px; /* Чтобы не сжимались слишком сильно */
+        }
+
+        /* КАРТОЧКИ */
+        .card-subject {
+            background-color: #fcfcfc;
+            border-radius: 35px;
+            padding: 60px 40px; /* Увеличил высоту для солидности */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+        }
+
+        .card-subject:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+            background-color: #ffffff;
+            border-color: #4facfe;
+        }
+
+        .icon-box { font-size: 4rem; margin-bottom: 25px; }
+        .card-subject h3 { margin-bottom: 20px; font-size: 2rem; color: #222; }
+        .card-subject p { color: #777; line-height: 1.6; font-size: 1.1rem; margin-bottom: 35px; max-width: 80%; }
+
+        /* КНОПКИ */
+        .btn-custom {
+            text-decoration: none;
+            color: white;
+            padding: 15px 50px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-math { background: #007bff; }
+        .btn-rus { background: #dc3545; }
+        .btn-phys { background: #6c757d; } /* Сделал физику чуть построже */
+        .btn-chem { background: #28a745; }
+
+        .btn-custom:hover { 
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        footer { text-align: center; padding: 60px; color: #bbb; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header class="hero-header">
+    <h1 style="font-size: 3rem; font-weight: 800;">📚 Справочник формул ОГЭ</h1>
+    <p style="font-size: 1.3rem; opacity: 0.9;">База знаний для успешной сдачи экзаменов</p>
+    <div class="info-card">
+        <div style="font-size: 1.1rem;">Разработчик: <b>Данилов Валерий</b></div>
+        <div style="font-size: 1.1rem;">Класс: <b>9 "Б"</b></div>
+        <div style="font-size: 0.9em; opacity: 0.7; margin-top: 10px;">Проект • 2026 • Django Framework</div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="subject-grid">
+        
+        <div class="subject-item">
+            <div class="card-subject">
+                <div class="icon-box">📐</div>
+                <h3>Математика</h3>
+                <p>Формулы по алгебре и геометрии. Базовые формулы по предметам.</p>
+                <a href="{% url 'math' %}" class="btn-custom btn-math">Изучить формулы</a>
+            </div>
+        </div>
+
+        <div class="subject-item">
+            <div class="card-subject">
+                <div class="icon-box">✍️</div>
+                <h3>Русский язык</h3>
+                <p>Орфография, синтаксис и пунктуация. Готовые клише для изложения и сочинения.</p>
+                <a href="{% url 'russian' %}" class="btn-custom btn-rus">Открыть правила</a>
+            </div>
+        </div>
+
+        <div class="subject-item">
+            <div class="card-subject">
+                <div class="icon-box">⚡</div>
+                <h3>Физика</h3>
+                <p>Законы Ньютона, электричество, оптика и термодинамика в наглядных схемах.</p>
+                <a href="{% url 'phys' %}" class="btn-custom btn-phys">Смотреть конспекты</a>
+
+            </div>
+        </div>
+
+        <div class="subject-item">
+            <div class="card-subject">
+                <div class="icon-box">🧪</div>
+                <h3>Химия</h3>
+                <p>Таблица Менделеева, валентность, типы химических реакций и свойства веществ.</p>
+                <a href="{% url 'chem' %}" class="btn-custom btn-chem">К реакциям</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Справочник | Проект Данилова Валерия!</p>
+</footer>
+
+</body>
+</html>

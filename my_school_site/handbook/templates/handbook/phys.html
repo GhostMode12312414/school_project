@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика ОГЭ | Справочник Данилова</title>
+    <style>
+        /* ГЛОБАЛЬНЫЕ НАСТРОЙКИ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #fffdf8; 
+            color: #1a1a1a; 
+            line-height: 1.7; 
+            overflow-x: hidden; 
+        }
+        
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(40px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* ШАПКА (Золотой градиент, без блока разработчика) */
+        .hero-header {
+            background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+            color: white; 
+            padding: 100px 20px 120px; 
+            text-align: center; 
+            position: relative;
+            box-shadow: 0 10px 30px rgba(242, 153, 74, 0.2);
+        }
+        
+        .back-btn {
+            position: absolute; top: 30px; left: 40px; text-decoration: none; color: white;
+            background: rgba(255,255,255,0.2); padding: 12px 25px; border-radius: 15px;
+            font-weight: 800; backdrop-filter: blur(10px); transition: 0.4s; border: 1px solid rgba(255,255,255,0.3);
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.35); transform: translateX(-10px); }
+
+        /* КОНТЕЙНЕР */
+        .container { 
+            width: 100%; max-width: 1700px; 
+            margin: 50px auto 100px; 
+            padding: 0 50px; 
+            display: grid; 
+            grid-template-columns: 2.5fr 1fr; 
+            gap: 50px; 
+        }
+
+        /* КАРТОЧКИ (35px скругление) */
+        .card-glass {
+            background: #ffffff; border-radius: 35px; padding: 50px; border: 1px solid #f2f2f2;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.03); margin-bottom: 50px;
+            animation: fadeInUp 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards; opacity: 0;
+        }
+
+        .card-title { 
+            font-size: 2.5rem; font-weight: 900; margin-bottom: 40px; 
+            display: flex; align-items: center; gap: 25px; color: #d48806; 
+        }
+        .card-title::before { 
+            content: ''; width: 12px; height: 50px; background: #f2994a; border-radius: 6px; 
+        }
+
+        /* СЕТКА ФОРМУЛ */
+        .formula-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; 
+        }
+        .formula-item { 
+            background: #fdfdfd; border: 2px solid #f8f9fa; border-radius: 28px; padding: 35px; 
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center;
+        }
+        .formula-item:hover { 
+            border-color: #f2994a; transform: translateY(-10px); 
+            box-shadow: 0 20px 40px rgba(242, 153, 74, 0.1); 
+        }
+        .f-name { font-size: 1rem; color: #aaa; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; }
+        .f-val { font-family: "Cambria", "Times New Roman", serif; font-size: 1.8rem; font-weight: 800; color: #2d3436; }
+
+        /* СПИСКИ СПРАВА */
+        .const-list { list-style: none; }
+        .const-list li { 
+            padding: 20px; margin-bottom: 15px; background: #fffcf0; 
+            border-radius: 20px; border-left: 6px solid #f2c94c; 
+            display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem;
+        }
+        .const-list b { color: #d48806; font-size: 1.2rem; }
+
+        /* ЗАДЕРЖКИ */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        @media (max-width: 1200px) {
+            .container { grid-template-columns: 1fr; padding: 0 20px; }
+            .back-btn { position: static; display: inline-block; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero-header">
+    <a href="{% url 'home' %}" class="back-btn">← К ПРЕДМЕТАМ</a>
+    <h1 style="font-size: 4.5rem; font-weight: 900; letter-spacing: -2px;">⚡ Физика</h1>
+    <p style="font-size: 1.6rem; opacity: 0.9;">Официальные справочные материалы ОГЭ 2026</p>
+</header>
+
+<div class="container">
+    <main>
+        <!-- КИНЕМАТИКА И МЕХАНИКА -->
+        <section class="card-glass delay-1">
+            <h2 class="card-title">Кинематика и Механика</h2>
+            <div class="formula-grid">
+                <div class="formula-item">
+                    <div class="f-name">Равноускоренное движение</div>
+                    <div class="f-val">v = v₀ + at</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Перемещение</div>
+                    <div class="f-val">S = v₀t + at²/2</div>
+                </div>
+                <div class="formula-item" style="border-left: 6px solid #f2994a;">
+                    <div class="f-name">Импульс тела</div>
+                    <div class="f-val">p = m · v</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Давление</div>
+                    <div class="f-val">P = F / S</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ТЕРМОДИНАМИКА -->
+        <section class="card-glass delay-2">
+            <h2 class="card-title">Тепловые явления</h2>
+            <div class="formula-grid">
+                <div class="formula-item">
+                    <div class="f-name">Нагревание / Охлаждение</div>
+                    <div class="f-val">Q = cmΔt</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Плавление</div>
+                    <div class="f-val">Q = λm</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Парообразование</div>
+                    <div class="f-val">Q = Lm</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭЛЕКТРИЧЕСТВО -->
+        <section class="card-glass delay-3">
+            <h2 class="card-title">Электродинамика</h2>
+            <div class="formula-grid">
+                <div class="formula-item" style="background: #fffdf0;">
+                    <div class="f-name">Закон Ома</div>
+                    <div class="f-val">I = U / R</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Работа тока</div>
+                    <div class="f-val">A = UIt</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Закон Джоуля-Ленца</div>
+                    <div class="f-val">Q = I²Rt</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ОПТИКА -->
+        <section class="card-glass delay-4">
+            <h2 class="card-title">Оптика</h2>
+            <div class="formula-grid">
+                <div class="formula-item">
+                    <div class="f-name">Закон преломления</div>
+                    <div class="f-val">n = sin α / sin γ</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Оптическая сила линзы</div>
+                    <div class="f-val">D = 1 / F</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- БОКОВАЯ ПАНЕЛЬ -->
+    <aside>
+        <div class="card-glass delay-1" style="padding: 35px;">
+            <h3 style="margin-bottom: 25px; font-size: 1.8rem; color: #d48806;">📉 Постоянные</h3>
+            <ul class="const-list">
+                <li><span>Ускорение своб. падения (g)</span> <b>10 м/с²</b></li>
+                <li><span>Плотность воды (ρ)</span> <b>1000 кг/м³</b></li>
+                <li><span>Уд. теплоемкость воды (c)</span> <b>4200 Дж/кг·°C</b></li>
+                <li><span>Скорость света (c)</span> <b>3·10⁸ м/с</b></li>
+                <li><span>Уд. теплота плавл. льда (λ)</span> <b>3,4·10⁵ Дж/кг</b></li>
+            </ul>
+        </div>
+
+        <div class="card-glass delay-2" style="padding: 35px;">
+            <h3 style="margin-bottom: 25px; font-size: 1.8rem; color: #d48806;">📏 Единицы СИ</h3>
+            <p>• Сила — <b>Ньютон [Н]</b></p>
+            <p>• Давление — <b>Паскаль [Па]</b></p>
+            <p>• Энергия — <b>Джоуль [Дж]</b></p>
+            <p>• Напряжение — <b>Вольт [В]</b></p>
+        </div>
+    </aside>
+</div>
+
+<footer style="text-align: center; padding: 60px; color: #ccc; font-weight: 800;">
+    &copy; 2026 Справочник Данилова | Физика — это мощь!
+</footer>
+
+</body>
+</html>

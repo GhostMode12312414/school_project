@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика ОГЭ | Справочник Данилова</title>
+    <style>
+        /* ГЛОБАЛЬНЫЕ НАСТРОЙКИ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f8faff; 
+            color: #222;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* АНИМАЦИЯ ПОЯВЛЕНИЯ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ШАПКА (1 в 1 как на главной) */
+        .hero-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 80px 20px 100px;
+            text-align: center;
+            width: 100%;
+            position: relative;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            text-decoration: none;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.4); transform: translateX(-10px); }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 20px 40px;
+            display: inline-block;
+            margin-top: 30px;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* КОНТЕЙНЕР (С ПРАВИЛЬНЫМ ОТСТУПОМ) */
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 50px auto 80px; /* Убрали наплыв, теперь карточки НИЖЕ шапки */
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* КАРТОЧКИ (Стиль 35px с главной) */
+        .card-glass {
+            background: #ffffff;
+            border-radius: 35px;
+            padding: 50px;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .card-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #007bff;
+        }
+        .card-title::before {
+            content: '';
+            width: 10px;
+            height: 45px;
+            background: linear-gradient(#4facfe, #00f2fe);
+            border-radius: 5px;
+        }
+
+        /* СЕТКА ФОРМУЛ */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .formula-item {
+            background: #fcfcfc;
+            border: 2px solid #f1f3f5;
+            border-radius: 25px;
+            padding: 30px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .formula-item:hover { 
+            border-color: #4facfe; 
+            transform: scale(1.03) translateY(-5px);
+            background: white;
+            box-shadow: 0 15px 30px rgba(79, 172, 254, 0.1);
+        }
+        .f-name { font-size: 1rem; color: #999; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px; }
+        .f-val { font-family: "Cambria", "Times New Roman", serif; font-size: 1.6rem; font-weight: 800; color: #1a1a1a; }
+
+        /* ТАБЛИЦА КВАДРАТОВ */
+        .sq-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 6px;
+            margin-top: 20px;
+        }
+        .sq-table td, .sq-table th {
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .sq-table th { background: #4facfe; color: white; font-weight: 800; }
+        .sq-table td { background: #f8f9fa; font-weight: 700; color: #444; border: 1px solid #eee; }
+        .sq-table tr td:first-child { background: #e9ecef; color: #222; width: 60px; }
+        .sq-table td:hover { background: #00f2fe; color: white; transform: scale(1.1); box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 10; }
+
+        /* ГЕОМЕТРИЯ */
+        .geo-list { list-style: none; }
+        .geo-list li {
+            padding: 20px 0;
+            border-bottom: 2px solid #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+        .geo-list li b { color: #007bff; font-size: 1.4rem; background: #eef5ff; padding: 5px 15px; border-radius: 10px; }
+
+        /* ЗАДЕРЖКИ АНИМАЦИИ */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        @media (max-width: 1200px) {
+            .container { grid-template-columns: 1fr; padding: 0 20px; }
+            .back-btn { position: static; display: inline-block; margin-bottom: 20px; }
+            .hero-header { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero-header">
+    <a href="{% url 'home' %}" class="back-btn">← К предметам</a>
+    <h1 style="font-size: 4rem; font-weight: 900; letter-spacing: -1px;">📐 Математика</h1>
+    <p style="font-size: 1.4rem; opacity: 0.9;">Справочник формул для ОГЭ 2026</p>
+
+</header>
+
+<div class="container">
+    <!-- ОСНОВНЫЕ МАТЕРИАЛЫ -->
+    <main>
+        <!-- ФСУ -->
+        <section class="card-glass delay-1">
+            <h2 class="card-title">Сокращенное умножение</h2>
+            <div class="formula-grid">
+                <div class="formula-item">
+                    <div class="f-name">Квадрат суммы</div>
+                    <div class="f-val">(a + b)² = a² + 2ab + b²</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Квадрат разности</div>
+                    <div class="f-val">(a - b)² = a² - 2ab + b²</div>
+                </div>
+                <div class="formula-item" style="border-left: 6px solid #4facfe;">
+                    <div class="f-name">Разность квадратов</div>
+                    <div class="f-val">a² - b² = (a - b)(a + b)</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Разность кубов</div>
+                    <div class="f-val">a³ - b³ = (a-b)(a²+ab+b²)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- АРИФМЕТИЧЕСКАЯ ПРОГРЕССИЯ -->
+        <section class="card-glass delay-2">
+            <h2 class="card-title">Арифметическая прогрессия</h2>
+            <div class="formula-grid">
+                <div class="formula-item">
+                    <div class="f-name">n-ый член</div>
+                    <div class="f-val">aₙ = a₁ + d(n - 1)</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Сумма первых n членов</div>
+                    <div class="f-val">Sₙ = ((a₁ + aₙ)/2) · n</div>
+                </div>
+                <div class="formula-item">
+                    <div class="f-name">Сумма (через d)</div>
+                    <div class="f-val">Sₙ = (2a₁+d(n-1))/2 · n</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- УРАВНЕНИЯ -->
+        <section class="card-glass delay-3">
+            <h2 class="card-title">Квадратные уравнения</h2>
+            <div class="formula-grid">
+                <div class="formula-item" style="background: #fff5f5;">
+                    <div class="f-name" style="color: #ff4757;">Дискриминант</div>
+                    <div class="f-val">D = b² - 4ac</div>
+                </div>
+                <div class="formula-item" style="background: #f5fff8;">
+                    <div class="f-name" style="color: #2ed573;">Корни уравнения</div>
+                    <div class="f-val">x₁,₂ = (-b ± √D) / 2a</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- БОКОВАЯ ПАНЕЛЬ -->
+    <aside>
+        <!-- ТАБЛИЦА КВАДРАТОВ -->
+        <div class="card-glass delay-1" style="padding: 30px;">
+            <h3 style="margin-bottom: 20px; font-size: 1.6rem; display: flex; align-items: center; gap: 10px;">
+                <span>🔢</span> Таблица квадратов
+            </h3>
+            <table class="sq-table">
+                <tr><th>ед\дес</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+                <tr><td><b>0</b></td><td>100</td><td>400</td><td>900</td><td>1600</td><td>2500</td></tr>
+                <tr><td><b>1</b></td><td>121</td><td>441</td><td>961</td><td>1681</td><td>2601</td></tr>
+                <tr><td><b>2</b></td><td>144</td><td>484</td><td>1024</td><td>1764</td><td>2704</td></tr>
+                <tr><td><b>3</b></td><td>169</td><td>529</td><td>1089</td><td>1849</td><td>2809</td></tr>
+                <tr><td><b>4</b></td><td>196</td><td>576</td><td>1156</td><td>1936</td><td>2916</td></tr>
+                <tr><td><b>5</b></td><td>225</td><td>625</td><td>1225</td><td>2025</td><td>3025</td></tr>
+                <tr><td><b>6</b></td><td>256</td><td>676</td><td>1296</td><td>2116</td><td>3136</td></tr>
+            </table>
+        </div>
+
+        <!-- ПЛОЩАДИ -->
+        <div class="card-glass delay-2">
+            <h3 style="margin-bottom: 25px; font-size: 1.6rem; display: flex; align-items: center; gap: 10px;">
+                <span>📐</span> Площади фигур
+            </h3>
+            <ul class="geo-list">
+                <li><span>Треугольник</span> <b>S = ½ah</b></li>
+                <li><span>Трапеция</span> <b>S = (a+b)/2 · h</b></li>
+                <li><span>Параллелограмм</span> <b>S = ah</b></li>
+                <li><span>Круг</span> <b>S = πr²</b></li>
+                <li><span>Ромб</span> <b>S = ½d₁d₂</b></li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+<footer style="text-align: center; padding: 60px; color: #ccc; font-weight: 600;">
+    &copy; 2026 Справочник Данилова | Информатика — это искусство
+</footer>
+
+</body>
+</html>
